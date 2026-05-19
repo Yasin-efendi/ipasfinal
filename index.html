@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Asesmen Sumatif IPAS | Kelas 6 SD</title>
+    <!-- Meta Tags OpenGraph -->
+    <meta property="og:title" content="Latihan Soal Asesmen Sumatif IPAS Kelas 6">
+    <meta property="og:description" content="Quiz interaktif tentang Rangka, Tata Surya, Energi, Sejarah & Budaya Indonesia untuk SD">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/12236/12236632.png">
+    <meta property="og:site_name" content="Belajar IPAS Asyik">
+    
+    <!-- Bootstrap 5 + Font Awesome + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Quicksand', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F9F3C5 0%, #FCD4A8 30%, #C0E0FF 100%);
+            background-attachment: fixed;
+            padding: 2rem 0;
+        }
+        /* glassmorphism effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .option-card {
+            background: rgba(255,255,240,0.7);
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: 1px solid rgba(255,215,150,0.8);
+            font-weight: 500;
+        }
+        .option-card:hover {
+            transform: scale(1.01);
+            background: rgba(255,235,190,0.9);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .option-selected {
+            background: #3b82f6 !important;
+            color: white !important;
+            border-color: #1e40af !important;
+            box-shadow: 0 5px 12px rgba(59,130,246,0.3);
+        }
+        .option-selected i {
+            color: white !important;
+        }
+        .fade-page {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .btn-primary-custom {
+            background: #ffb347;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 28px;
+            font-weight: bold;
+            color: #2c2c2c;
+            transition: 0.2s;
+        }
+        .btn-primary-custom:hover {
+            background: #ff9f1c;
+            transform: scale(0.97);
+            color: white;
+        }
+        .quiz-image {
+            max-height: 160px;
+            object-fit: cover;
+            border-radius: 1.2rem;
+            margin: 10px 0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #facc15, #f59e0b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 auto 1rem auto;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            color: #1e293b;
+        }
+        .subtopic-badge {
+            background: rgba(255,255,210,0.9);
+            border-radius: 50px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 6px;
+            display: inline-block;
+            backdrop-filter: blur(2px);
+        }
+        footer {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: #2c3e2f;
+        }
+        @media (max-width: 576px) {
+            body { padding: 1rem 0.5rem; }
+            .glass-card { padding: 1.2rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" style="max-width: 800px;">
+    <!-- TEMPAT RENDER DINAMIS -->
+    <div id="appRoot"></div>
+</div>
+
+<script>
+    // ---------- 10 SOAL LENGKAP (SERTA PEMBAHASAN & GAMBAR UNTUK SOAL TERTENTU) ----------
+    const soalData = [
+        { // 1
+            topik: "Rangka, Otot, Sistem Saraf",
+            teks: "Angga sedang bermain sepak bola. Saat melihat bola mengarah kepadanya, otak Angga memproses informasi tersebut dan memerintahkannya untuk menendang bola. Gerakan menendang bola ini disebut gerak sadar. Urutan jalannya impuls saraf pada gerakan yang dilakukan Angga adalah....",
+            options: [
+                "A. Reseptor → Saraf Sensorik → Sumsum Tulang Belakang → Saraf Motorik → Otot Kaki",
+                "B. Reseptor → Saraf Motorik → Otak → Saraf Sensorik → Otot Kaki",
+                "C. Reseptor → Saraf Sensorik → Otak → Saraf Motorik → Otot Kaki",
+                "D. Reseptor → Saraf Motorik → Sumsum Tulang Belakang → Saraf Sensorik → Otot Kaki"
+            ],
+            jawabanBenar: 2, // index 0 based -> C = index 2
+            pembahasan: "Berbeda dengan gerak refleks, gerak sadar (seperti menendang bola, menulis, atau berjalan) adalah gerakan yang didasari oleh kemauan dan diproses oleh otak terlebih dahulu. Urutannya: Rangsang visual bola diterima mata (Reseptor) → dibawa oleh Saraf Sensorik → diproses di Otak untuk diambil keputusan → perintah dikirim melalui Saraf Motorik → dilaksanakan oleh Otot Kaki (Efektor).",
+            gambar: null
+        },
+        { // 2
+            topik: "Cerita tentang Bumi Kita",
+            teks: "Perhatikan aktivitas manusia berikut!<br>1. Melakukan sistem tebang pilih saat memanfaatkan hasil hutan.<br>2. Mengubah area resapan air di pegunungan menjadi vila dan tempat wisata.<br>3. Membuat sengkedan (terasering) pada lahan pertanian yang miring.<br>4. Membuang limbah cair industri langsung ke aliran sungai tanpa diolah.<br>Aktivitas manusia yang dapat merusak keseimbangan lingkungan dan memicu terjadinya bencana alam ditunjukkan oleh nomor....",
+            options: ["A. 1 dan 2", "B. 2 dan 4", "C. 1 dan 3", "D. 3 dan 4"],
+            jawabanBenar: 1, // B
+            pembahasan: "Aktivitas 2 (mengubah resapan air menjadi vila) mengurangi kemampuan tanah menyerap air hujan, memicu longsor dan banjir. Aktivitas 4 (membuang limbah langsung ke sungai) mencemari ekosistem air dan merusak rantai makanan. Sementara nomor 1 (tebang pilih) dan nomor 3 (terasering) adalah upaya pelestarian lingkungan.",
+            gambar: null
+        },
+        { // 3
+            topik: "Perjalanan Penjelajahan Dunia",
+            teks: "Salah satu semboyan penjelajahan samudra bangsa Eropa ke dunia timur adalah Gospel. Bentuk tindakan yang mencerminkan semboyan Gospel saat bangsa Barat menjajah Nusantara adalah....",
+            options: [
+                "A. Membangun benteng-benteng pertahanan yang kokoh di sepanjang pantai",
+                "B. Memonopoli perdagangan rempah-rempah dan menarik pajak yang tinggi",
+                "C. Menyebarkan ajaran agama Kristen/Katolik melalui misionaris mereka",
+                "D. Memperluas wilayah kekuasaan demi kejayaan kerajaan asal mereka"
+            ],
+            jawabanBenar: 2, // C
+            pembahasan: "Semboyan 3G terdiri dari Gold (mencari kekayaan/rempah-rempah), Glory (mencari kejayaan/perluasan wilayah), dan Gospel. Gospel memiliki misi suci keagamaan, yaitu menyebarkan ajaran agama Kristen dan Katolik kepada penduduk di wilayah-wilayah baru yang mereka datangi.",
+            gambar: null
+        },
+        { // 4
+            topik: "Indonesia Kini (Perjuangan)",
+            teks: "Perjuangan mempertahankan kemerdekaan Indonesia tidak hanya dilakukan melalui pertempuran fisik (senjata), tetapi juga melalui jalur diplomasi (perundingan). Perundingan yang menghasilkan keputusan bahwa Belanda secara de facto mengakui wilayah Indonesia hanya meliputi Jawa, Sumatra, dan Madura adalah Perundingan....",
+            options: ["A. Linggajati", "B. Renville", "C. Roem-Royen", "D. Konferensi Meja Bundar (KMB)"],
+            jawabanBenar: 0,
+            pembahasan: "Perundingan Linggajati (1946–1947) menghasilkan kesepakatan di mana Belanda hanya mengakui wilayah kekuasaan Indonesia secara de facto atas Jawa, Sumatra, dan Madura. Meski wilayah Indonesia menjadi sangat sempit, jalur diplomasi ini diambil demi mendapatkan pengakuan kedaulatan internasional secara bertahap tanpa pertumpahan darah yang lebih besar.",
+            gambar: null
+        },
+        { // 5
+            topik: "Menjelajah Bumi & Antariksa",
+            teks: "Perhatikan ciri-ciri benda langit berikut!<br>1. Berputar mengelilingi planet induknya.<br>2. Memancarkan cahayanya sendiri dari reaksi fusi di intinya.<br>3. Memiliki orbit yang berbentuk elips.<br>4. Terdiri dari batuan dan logam, berukuran lebih kecil dari planet, dan banyak berkumpul di antara Mars dan Jupiter.<br>Karakteristik dari Asteroid ditunjukkan oleh nomor....",
+            options: ["A. 1", "B. 2", "C. 3", "D. 4"],
+            jawabanBenar: 3,
+            pembahasan: "Asteroid adalah benda langit berbentuk batuan atau logam padat yang ukurannya jauh lebih kecil dari planet. Sebagian besar asteroid berkumpul membentuk sebuah jalur khusus yang disebut Sabuk Asteroid, yang terletak di antara orbit planet Mars dan Jupiter. (Nomor 1 adalah Satelit, nomor 2 adalah Bintang/Matahari, nomor 3 adalah sifat umum Planet/Komet).",
+            gambar: null
+        },
+        { // 6
+            topik: "Gerakan Bumi dan Bulan",
+            teks: "Akibat kemiringan poros Bumi sebesar 23,5° saat melakukan revolusi mengelilingi Matahari, area belahan Bumi utara dan belahan Bumi selatan mengalami fenomena....",
+            options: [
+                "A. Perubahan musim (terjadinya 4 musim di wilayah subtropis)",
+                "B. Pergantian siang dan malam setiap 12 jam",
+                "C. Pembagian daerah waktu dunia menjadi 24 zona",
+                "D. Gerak semu harian Matahari dari timur ke barat"
+            ],
+            jawabanBenar: 0,
+            pembahasan: "Revolusi Bumi dikombinasikan dengan kemiringan poros Bumi mengakibatkan terjadinya perubahan musim. Wilayah subtropis/sedang mengalami 4 musim (semi, panas, gugur, dingin) karena intensitas cahaya matahari yang diterima belahan bumi utara dan selatan berubah secara berkala sepanjang tahun. Pilihan B, C, dan D adalah akibat dari rotasi Bumi.",
+            gambar: null
+        },
+        { // 7
+            topik: "Geliat Energi di Dunia",
+            teks: "Panel surya (Solar Cell) saat ini mulai banyak dipasang di atap rumah, gedung perkantoran, hingga lampu penerangan jalan di Indonesia. Perubahan energi yang terjadi saat panel surya tersebut digunakan pada siang hari adalah....",
+            options: [
+                "A. Energi kimia → energi listrik → energi cahaya",
+                "B. Energi cahaya matahari → energi listrik",
+                "C. Energi panas bumi → energi mekanik → energi listrik",
+                "D. Energi kinetik → energi listrik"
+            ],
+            jawabanBenar: 1,
+            pembahasan: "Panel surya terbuat dari bahan semikonduktor yang mampu menangkap foton dari cahaya matahari dan mengubahnya langsung menjadi arus listrik melalui efek fotovoltaik (photovoltaic). Jadi, perubahan energinya adalah dari energi cahaya matahari langsung menjadi energi listrik.",
+            gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPgZ_3AY91vm25X5GvnI9HxDXampUEzETo6g&s" // contoh gambar
+        },
+        { // 8
+            topik: "Masyarakat Global",
+            teks: "Kerja sama internasional membuat barang-barang elektronik, pakaian, hingga kendaraan buatan luar negeri dapat masuk ke Indonesia dengan tarif yang murah. Sikap terbaik yang harus ditunjukkan oleh seorang pelajar dalam menghadapi tantangan globalisasi ekonomi ini adalah....",
+            options: [
+                "A. Membeli semua barang luar negeri agar dianggap keren oleh teman sekolah",
+                "B. Menolak semua teknologi dari luar negeri dan menutup diri dari perkembangan zaman",
+                "C. Menumbuhkan sikap bangga menggunakan produk dalam negeri serta belajar dengan tekun agar mampu berinovasi",
+                "D. Menuntut pemerintah untuk menutup semua akses perdagangan dengan negara tetangga"
+            ],
+            jawabanBenar: 2,
+            pembahasan: "Menghadapi globalisasi tidak boleh disikapi secara ekstrem (konsumtif buta ataupun menutup diri). Sikap yang bijak adalah menyaring dampaknya: mengapresiasi dan memprioritaskan produk lokal sebagai wujud cinta tanah air, sembari terus membekali diri dengan ilmu pengetahuan agar bangsa kita dapat bersaing di kancah internasional.",
+            gambar: null
+        },
+        { // 9
+            topik: "Proklamasi & Tata Pemerintahan",
+            teks: "Ketika terjadi perselisihan atau pelanggaran terhadap Undang-Undang Dasar di Indonesia, lembaga yudikatif bertugas untuk mengadili dan menyelesaikannya secara hukum. Lembaga yang berwenang menguji undang-undang terhadap Undang-Undang Dasar (UUD 1945) di Indonesia adalah....",
+            options: ["A. Dewan Perwakilan Rakyat (DPR)", "B. Mahkamah Konstitusi (MK)", "C. Presiden dan Wakil Presiden", "D. Badan Pemeriksa Keuangan (BPK)"],
+            jawabanBenar: 1,
+            pembahasan: "Lembaga yudikatif di Indonesia salah satunya adalah Mahkamah Konstitusi (MK). Salah satu tugas dan wewenang utama MK adalah melakukan judicial review atau menguji apakah suatu undang-undang yang dibuat oleh legislatif bertentangan atau tidak dengan aturan yang lebih tinggi, yaitu UUD 1945.",
+            gambar: null
+        },
+        { // 10
+            topik: "Warisan Budaya Indonesia",
+            teks: "Di wilayah Bali, terdapat sistem irigasi tradisional dalam pertanian padi yang dikenal dengan nama Subak. Sistem Subak ini mencerminkan filosofi Tri Hita Karana (hubungan harmonis antara manusia, alam, dan Tuhan). Nilai utama yang dijaga dalam sistem pengairan Subak ini adalah....",
+            options: [
+                "A. Persaingan antar-petani untuk mendapatkan air sebanyak-banyaknya",
+                "B. Gotong royong dan keadilan dalam pembagian air secara merata kepada seluruh pemilik sawah",
+                "C. Penggunaan pupuk kimia secara berlebihan untuk mempercepat panen",
+                "D. Komersialisasi air sawah untuk dijual ke sektor industri perhotelan"
+            ],
+            jawabanBenar: 1,
+            pembahasan: "Subak bukan sekadar teknik mengalirkan air, melainkan organisasi adat yang mengatur pembagian air secara adil dan merata kepada para petani melalui musyawarah. Sistem ini menekankan rasa kebersamaan, gotong royong, dan penghormatan terhadap alam agar ketersediaan air tetap terjaga tanpa memicu konflik sosial.",
+            gambar: "https://buleleng.bulelengkab.go.id/uploads/konten/Sistem_irigasi_Subak_Bali,_Ind84.jpg"
+        }
+    ];
+
+    // state aplikasi
+    let currentPage = 1;            // 1: start, 2: quiz, 3: hasil
+    let studentName = "";
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(10).fill(null);   // simpan index jawaban (0-3)
+    let quizFinished = false;
+
+    // ambil subtema unik
+    const subTopics = soalData.map((s, idx) => ({ id: idx, topic: s.topik }));
+
+    // Helper render
+    const root = document.getElementById("appRoot");
+
+    function render() {
+        if (currentPage === 1) renderHalamanAwal();
+        else if (currentPage === 2) renderHalamanQuiz();
+        else if (currentPage === 3) renderHalamanHasil();
+    }
+
+    // Halaman 1: topi wisuda, list subtema, input nama
+    function renderHalamanAwal() {
+        root.innerHTML = `
+            <div class="glass-card p-4 p-md-5 text-center fade-page">
+                <i class="fas fa-graduation-cap fa-4x" style="color:#f97316; text-shadow: 2px 2px 8px rgba(0,0,0,0.1);"></i>
+                <h2 class="mt-3 fw-bold" style="color:#2d3e2b;">Asesmen Sumatif Akhir</h2>
+                <h4 class="mb-3" style="color:#5e3a1f;">IPAS Kelas 6 SD</h4>
+                <div class="glass-panel p-3 mb-4">
+                    <p class="fw-semibold mb-2"><i class="fas fa-list-ul me-2"></i>Subtema yang diujikan :</p>
+                    <div>
+                        ${subTopics.map(st => `<span class="subtopic-badge"><i class="fas fa-brain me-1"></i>${st.topic}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <input type="text" id="namaSiswa" class="form-control form-control-lg rounded-pill" placeholder="Masukkan nama lengkapmu..." autocomplete="off">
+                </div>
+                <button id="btnMulai" class="btn btn-primary-custom btn-lg px-5 shadow"><i class="fas fa-play me-2"></i>Mulai Quiz</button>
+                <footer>✨ 10 soal pilihan ganda + pembahasan ✨</footer>
+            </div>
+        `;
+        document.getElementById("btnMulai").addEventListener("click", () => {
+            const namaInput = document.getElementById("namaSiswa").value.trim();
+            if (namaInput === "") {
+                alert("Yuk, isi nama dulu supaya asyik!");
+                return;
+            }
+            studentName = namaInput;
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            currentPage = 2;
+            render();
+        });
+    }
+
+    // Halaman Quiz dengan navigasi & kartu jawaban + gambar
+    function renderHalamanQuiz() {
+        const soal = soalData[currentQuestionIndex];
+        const selectedIdx = userAnswers[currentQuestionIndex];
+        const hasGambar = soal.gambar && soal.gambar !== null;
+        root.innerHTML = `
+            <div class="glass-card p-3 p-md-4 fade-page">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="fas fa-book-open"></i> ${soal.topik}</span>
+                    <span class="badge bg-secondary bg-opacity-75 px-3 py-2 rounded-pill">Soal ${currentQuestionIndex+1} / 10</span>
+                </div>
+                <div class="card-body p-0">
+                    <p class="fw-bold fs-5 mt-2">${soal.teks}</p>
+                    ${hasGambar ? `<div class="text-center"><img src="${soal.gambar}" class="quiz-image img-fluid" alt="Ilustrasi soal" style="max-width:100%;"></div>` : ''}
+                    <div class="mt-3" id="optionsContainer"></div>
+                </div>
+                <div class="d-flex justify-content-between mt-4 gap-2">
+                    <button id="prevBtn" class="btn btn-outline-secondary rounded-pill px-4" ${currentQuestionIndex===0 ? 'disabled' : ''}><i class="fas fa-arrow-left me-1"></i> Sebelumnya</button>
+                    <button id="nextBtn" class="btn btn-primary-custom rounded-pill px-4">${currentQuestionIndex===9 ? 'Selesai →' : 'Selanjutnya →'}</button>
+                </div>
+                <div class="progress mt-4" style="height: 8px;">
+                    <div class="progress-bar bg-warning" style="width: ${((currentQuestionIndex+1)/10)*100}%"></div>
+                </div>
+            </div>
+        `;
+        const optionsDiv = document.getElementById("optionsContainer");
+        soal.options.forEach((opt, idx) => {
+            const isSelected = (selectedIdx === idx);
+            const optLetter = String.fromCharCode(65+idx); // A B C D
+            const cardDiv = document.createElement("div");
+            cardDiv.className = `option-card d-flex align-items-center ${isSelected ? 'option-selected' : ''}`;
+            cardDiv.innerHTML = `<div class="me-3 fw-bold">${optLetter}.</div><div class="flex-grow-1">${opt}</div>${isSelected ? '<i class="fas fa-check-circle ms-2"></i>' : ''}`;
+            cardDiv.addEventListener("click", () => {
+                // simpan jawaban
+                userAnswers[currentQuestionIndex] = idx;
+                renderHalamanQuiz(); // refresh
+            });
+            optionsDiv.appendChild(cardDiv);
+        });
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderHalamanQuiz();
+            }
+        });
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            if (userAnswers[currentQuestionIndex] === null) {
+                alert("Pilih dulu jawabannya ya, baru lanjut!");
+                return;
+            }
+            if (currentQuestionIndex === 9) {
+                // finish quiz => pindah ke hasil
+                currentPage = 3;
+                render();
+            } else {
+                currentQuestionIndex++;
+                renderHalamanQuiz();
+            }
+        });
+    }
+
+    // Halaman 3: skor, rangkuman, tombol ulangi, modal pembahasan
+    function renderHalamanHasil() {
+        // hitung skor
+        let benarCount = 0;
+        const summary = [];
+        for (let i=0; i<soalData.length; i++) {
+            const userAns = userAnswers[i];
+            const isCorrect = (userAns !== null && userAns === soalData[i].jawabanBenar);
+            if (isCorrect) benarCount++;
+            summary.push({
+                nomor: i+1,
+                topik: soalData[i].topik,
+                userChoice: userAns !== null ? soalData[i].options[userAns] : "Tidak dijawab",
+                correctAnswer: soalData[i].options[soalData[i].jawabanBenar],
+                isCorrect: isCorrect,
+                pembahasan: soalData[i].pembahasan
+            });
+        }
+        const skor = Math.round((benarCount / 10) * 100);
+        
+        root.innerHTML = `
+            <div class="glass-card p-3 p-md-4 fade-page">
+                <div class="text-center">
+                    <div class="score-circle">${skor}</div>
+                    <h3 class="fw-bold">Halo, ${studentName}!</h3>
+                    <p class="fs-5">Skor kamu: <strong>${benarCount}/10</strong> (${skor} poin)</p>
+                    <hr class="my-3">
+                    <h5><i class="fas fa-clipboard-list me-2"></i>Rangkuman Jawaban</h5>
+                </div>
+                <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+                    <table class="table table-striped table-hover bg-transparent">
+                        <thead class="table-light">
+                            <tr><th>No</th><th>Topik</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            ${summary.map((item, idx) => `
+                                <tr>
+                                    <td>${item.nomor}</td>
+                                    <td>${item.topik.substring(0,35)}</td>
+                                    <td>${item.isCorrect ? '<span class="badge bg-success"><i class="fas fa-check"></i> Benar</span>' : '<span class="badge bg-danger"><i class="fas fa-times"></i> Salah</span>'}</td>
+                                    <td><button class="btn btn-sm btn-info btn-pembahasan" data-index="${idx}"><i class="fas fa-lightbulb"></i> Pembahasan</button></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-3">
+                    <button id="ulangiBtn" class="btn btn-warning btn-lg rounded-pill px-5 shadow"><i class="fas fa-redo-alt me-2"></i> Ulangi Quiz</button>
+                </div>
+                <footer class="mt-3"><i class="fas fa-graduation-cap"></i> Terus belajar, pasti hebat!</footer>
+            </div>
+            <!-- Modal Pembahasan -->
+            <div class="modal fade" id="modalPembahasan" tabindex="-1" data-bs-backdrop="static">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content glass-panel" style="background: rgba(255,255,245,0.95);">
+                        <div class="modal-header">
+                            <h5 class="modal-title"><i class="fas fa-chalkboard-user"></i> Pembahasan Soal</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body" id="modalBodyPembahasan">
+                            ...
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        // Attach modal event dari Bootstrap 5
+        const modalElem = document.getElementById('modalPembahasan');
+        const bsModal = new bootstrap.Modal(modalElem);
+        document.querySelectorAll('.btn-pembahasan').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.getAttribute('data-index'));
+                const data = summary[idx];
+                document.getElementById('modalBodyPembahasan').innerHTML = `
+                    <strong>Soal ${data.nomor}: ${soalData[idx].topik}</strong><br>
+                    <p class="mt-2">${soalData[idx].teks.replace(/<br>/g, ' ')}</p>
+                    <hr>
+                    <p><span class="badge bg-secondary">Jawaban Benar:</span> ${data.correctAnswer}</p>
+                    <p><span class="badge bg-info text-dark">Pembahasan:</span> ${data.pembahasan}</p>
+                    ${!data.isCorrect ? `<p class="text-danger"><i class="fas fa-edit"></i> Jawabanmu: ${data.userChoice}</p>` : '<p class="text-success"><i class="fas fa-check-circle"></i> Jawabanmu tepat!</p>'}
+                `;
+                bsModal.show();
+            });
+        });
+        document.getElementById("ulangiBtn").addEventListener("click", () => {
+            // reset semua state
+            userAnswers.fill(null);
+            currentQuestionIndex = 0;
+            currentPage = 1;
+            render();
+        });
+    }
+
+    // first render
+    render();
+</script>
+<!-- Bootstrap JS for Modal -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
